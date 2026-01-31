@@ -1,6 +1,9 @@
-name = "lgmt-view"
-main = "src/index.tsx"
+name = "lgtm-view"
+main = "dist/index.js"
 compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+assets = { directory = "dist/static" }
 
 [[r2_buckets]]
 binding = "IMAGES_BUCKET"
