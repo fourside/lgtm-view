@@ -9,6 +9,7 @@ assets = { directory = "dist/static" }
 binding = "IMAGES_BUCKET"
 bucket_name = "lgtm"
 preview_bucket_name = "lgtm"
+remote = true
 
 # カスタムドメインのベースURL（環境変数）
 [vars]

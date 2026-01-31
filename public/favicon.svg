@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- 背景 -->
+  <rect width="32" height="32" rx="6" fill="#18181b"/>
+  
+  <!-- LG -->
+  <text x="16" y="13" 
+    font-family="system-ui, -apple-system, sans-serif" 
+    font-size="10" 
+    font-weight="700" 
+    fill="#e4e4e7" 
+    text-anchor="middle">LG</text>
+  
+  <!-- TM -->
+  <text x="16" y="23" 
+    font-family="system-ui, -apple-system, sans-serif" 
+    font-size="10" 
+    font-weight="700" 
+    fill="#e4e4e7" 
+    text-anchor="middle">TM</text>
+  
+  <!-- 小さいチェック (右下) -->
+  <circle cx="26" cy="26" r="5" fill="#22c55e"/>
+  <path 
+    d="M23.5 26 L25 27.5 L28.5 24" 
+    stroke="white" 
+    stroke-width="1.5" 
+    stroke-linecap="round" 
+    stroke-linejoin="round"
+    fill="none"
+  />
+</svg>

@@ -32,8 +32,9 @@ export default function ImageGrid() {
   const [images, setImages] = useState<ImageItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [selectedImage, setSelectedImage] = useState<ImageItem | null>(null);
+  const [modalCopied, setModalCopied] = useState(false);
 
   // Fetch images on mount
   useEffect(() => {
@@ -63,12 +64,24 @@ export default function ImageGrid() {
     return () => window.removeEventListener("shuffle-images", handleShuffle);
   }, []);
 
-  async function handleCopy(url: string, index: number): Promise<void> {
+  function openModal(img: ImageItem): void {
+    setSelectedImage(img);
+    setModalCopied(false);
+  }
+
+  function closeModal(): void {
+    setSelectedImage(null);
+    setModalCopied(false);
+  }
+
+  async function handleModalCopy(e: Event): Promise<void> {
+    e.stopPropagation();
+    if (!selectedImage) return;
     try {
-      await navigator.clipboard.writeText(url);
-      setCopiedIndex(index);
-      showToast(url);
-      setTimeout(() => setCopiedIndex(null), 600);
+      await navigator.clipboard.writeText(selectedImage.url);
+      setModalCopied(true);
+      showToast(selectedImage.url);
+      setTimeout(() => setModalCopied(false), 600);
     } catch (err) {
       console.error("Failed to copy:", err);
     }
@@ -92,7 +105,7 @@ export default function ImageGrid() {
         <div
           key={img.key}
           class="card"
-          onClick={() => handleCopy(img.url, index)}
+          onClick={() => openModal(img)}
           onMouseEnter={() => setHoveredIndex(index)}
           onMouseLeave={() => setHoveredIndex(null)}
         >
@@ -100,16 +113,31 @@ export default function ImageGrid() {
           <div class={`tooltip ${hoveredIndex === index ? "visible" : ""}`}>
             <div class="tooltip-hint">
               <CopyIcon />
-              Click to copy URL
+              Click to preview
             </div>
-          </div>
-          <div
-            class={`copy-feedback ${copiedIndex === index ? "visible" : ""}`}
-          >
-            Copied!
           </div>
         </div>
       ))}
+
+      {selectedImage && (
+        <div class="modal-overlay" onClick={closeModal}>
+          <div class="modal-content" onClick={(e) => e.stopPropagation()}>
+            <img
+              src={selectedImage.url}
+              alt={selectedImage.key}
+              class="modal-image"
+              onClick={handleModalCopy}
+            />
+            <div class="modal-hint">
+              <CopyIcon />
+              Click image to copy URL
+            </div>
+            <div class={`modal-copy-feedback ${modalCopied ? "visible" : ""}`}>
+              Copied!
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }

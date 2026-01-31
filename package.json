@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "start": "npm run build && wrangler dev",
     "build": "vite build --mode client && vite build",
     "preview": "wrangler dev dist/index.js",
     "deploy": "npm run build && wrangler deploy",
